@@ -32,11 +32,15 @@
     <div class="grid md:grid-cols-2 gap-10">
       <div class="bg-gray-50 p-6 rounded-2xl shadow-md">
         <h3 class="text-xl font-semibold text-center mb-4">Venda de Imóveis</h3>
-        <canvas id="vendaChart" class="w-full h-80"></canvas>
+        <div class="w-full h-64 md:h-80">
+          <canvas id="vendaChart"></canvas>
+        </div>
       </div>
       <div class="bg-gray-50 p-6 rounded-2xl shadow-md">
         <h3 class="text-xl font-semibold text-center mb-4">Aluguel de Temporada</h3>
-        <canvas id="aluguelChart" class="w-full h-80"></canvas>
+        <div class="w-full h-64 md:h-80">
+          <canvas id="aluguelChart"></canvas>
+        </div>
       </div>
     </div>
   </section>
@@ -68,7 +72,12 @@
           { label: 'Otimista', data: [130,160,192,230,276], borderColor: 'rgba(234,179,8,1)', backgroundColor: 'rgba(234,179,8,0.2)', fill: true, tension: 0.3 }
         ]
       },
-      options: { responsive: true, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Retorno (%)' } } } }
+      options: { 
+        responsive: true, 
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } }, 
+        scales: { y: { beginAtZero: true, title: { display: true, text: 'Retorno (%)' } } } 
+      }
     });
 
     const aluguelCtx = document.getElementById('aluguelChart').getContext('2d');
@@ -82,7 +91,12 @@
           { label: 'Otimista', data: [125,150,180,216,260], borderColor: 'rgba(234,179,8,1)', backgroundColor: 'rgba(234,179,8,0.2)', fill: true, tension: 0.3 }
         ]
       },
-      options: { responsive: true, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Retorno (%)' } } } }
+      options: { 
+        responsive: true, 
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } }, 
+        scales: { y: { beginAtZero: true, title: { display: true, text: 'Retorno (%)' } } } 
+      }
     });
 
     // Formulário WhatsApp
@@ -94,7 +108,7 @@
       const fullMessage = `Olá,%20me%20chamo%20${nome}%20e%20meu%20email%20é%20${email}.%20Mensagem:%20${mensagem}`;
       window.open(`https://wa.me/5512997036301?text=${fullMessage}`, '_blank');
     });
-  </script>
+</script>
 
 </body>
 </html>
