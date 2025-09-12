@@ -6,33 +6,11 @@
   <title>Investimento em Construção Civil - Litoral Norte SP</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
   <style>
     canvas { box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 12px; }
-    .swiper-button-next, .swiper-button-prev { color: #fff; }
   </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
-
-  <!-- Carrossel Hero -->
-  <section class="relative h-screen">
-    <div class="swiper-container h-full">
-      <div class="swiper-wrapper h-full">
-        <div class="swiper-slide bg-cover bg-center h-full" style="background-image: url('https://images.unsplash.com/photo-1599423300746-b62533397364?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"></div>
-        <div class="swiper-slide bg-cover bg-center h-full" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"></div>
-        <div class="swiper-slide bg-cover bg-center h-full" style="background-image: url('https://images.unsplash.com/photo-1580584126171-3c1b8d5b9f95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"></div>
-      </div>
-      <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/50 flex flex-col items-center justify-center text-center text-white px-6 z-10">
-        <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">Invista no Litoral Norte de SP</h1>
-        <p class="text-lg md:text-2xl max-w-2xl mb-6 drop-shadow-md">Alto potencial de valorização, segurança patrimonial e rentabilidade em um dos destinos mais promissores do Brasil.</p>
-        <a href="#contato" class="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-6 py-3 rounded-xl shadow-lg transform hover:-translate-y-1 transition-all duration-300">Quero saber mais</a>
-      </div>
-      <div class="swiper-pagination"></div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
-    </div>
-  </section>
 
   <!-- Benefícios -->
   <section class="py-16 px-6 md:px-20 bg-gray-50">
@@ -83,15 +61,7 @@
   </footer>
 
   <script>
-    // Swiper
-    const swiper = new Swiper('.swiper-container', {
-      loop: true,
-      pagination: { el: '.swiper-pagination', clickable: true },
-      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-      autoplay: { delay: 5000 },
-    });
-
-    // Gráfico Venda
+    // Gráficos Venda e Aluguel
     const vendaCtx = document.getElementById('vendaChart').getContext('2d');
     new Chart(vendaCtx, {
       type: 'line',
@@ -106,7 +76,6 @@
       options: { responsive: true, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Retorno (%)' } } } }
     });
 
-    // Gráfico Aluguel
     const aluguelCtx = document.getElementById('aluguelChart').getContext('2d');
     new Chart(aluguelCtx, {
       type: 'line',
