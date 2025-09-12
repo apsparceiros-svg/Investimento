@@ -28,7 +28,27 @@
 
   <!-- Gráficos -->
   <section class="py-16 px-6 md:px-20 bg-white">
-    <h2 class="text-3xl font-bold text-center mb-10">Projeção de Lucros: Venda x Aluguel</h2>
+    <h2 class="text-3xl font-bold text-center mb-6">Projeção de Lucros: Venda x Aluguel</h2>
+
+    <!-- Controles -->
+    <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-10">
+      <!-- Slider de anos -->
+      <div>
+        <label for="anos" class="mr-2 font-medium">Período:</label>
+        <input type="range" id="anos" min="1" max="10" value="5" class="w-64 align-middle">
+        <span id="anosLabel" class="ml-2 font-bold">5 anos</span>
+      </div>
+
+      <!-- Seletor de tipo -->
+      <div>
+        <label for="tipoGrafico" class="mr-2 font-medium">Tipo de gráfico:</label>
+        <select id="tipoGrafico" class="border rounded-lg px-3 py-2">
+          <option value="line" selected>Linha</option>
+          <option value="bar">Barras</option>
+        </select>
+      </div>
+    </div>
+
     <div class="grid md:grid-cols-2 gap-10">
       <div class="bg-gray-50 p-6 rounded-2xl shadow-md">
         <h3 class="text-xl font-semibold text-center mb-4">Venda de Imóveis</h3>
@@ -60,54 +80,86 @@
   </section>
 
 <script>
-    // Gráficos Venda e Aluguel
-    const vendaCtx = document.getElementById('vendaChart').getContext('2d');
-    new Chart(vendaCtx, {
-      type: 'line',
+  // Dados base para até 10 anos
+  const anosLabels = ['Ano 1','Ano 2','Ano 3','Ano 4','Ano 5','Ano 6','Ano 7','Ano 8','Ano 9','Ano 10'];
+
+  const vendaData = {
+    conservador: [110,115,121,127,133,140,147,155,163,172],
+    moderado:    [120,135,152,172,195,220,248,280,315,353],
+    otimista:    [130,160,192,230,276,330,392,465,550,648]
+  };
+
+  const aluguelData = {
+    conservador: [108,116,125,135,145,156,167,179,192,205],
+    moderado:    [115,130,148,168,190,214,240,268,298,330],
+    otimista:    [125,150,180,216,260,312,374,448,536,640]
+  };
+
+  let vendaChart, aluguelChart;
+
+  function renderCharts(anos, tipo) {
+    const labels = anosLabels.slice(0, anos);
+
+    const vendaConfig = {
+      type: tipo,
       data: {
-        labels: ['Ano 1','Ano 2','Ano 3','Ano 4','Ano 5'],
+        labels,
         datasets: [
-          { label: 'Conservador', data: [110,115,121,127,133], borderColor: 'rgba(59,130,246,1)', backgroundColor: 'rgba(59,130,246,0.2)', fill: true, tension: 0.3 },
-          { label: 'Moderado', data: [120,135,152,172,195], borderColor: 'rgba(16,185,129,1)', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.3 },
-          { label: 'Otimista', data: [130,160,192,230,276], borderColor: 'rgba(234,179,8,1)', backgroundColor: 'rgba(234,179,8,0.2)', fill: true, tension: 0.3 }
+          { label: 'Conservador', data: vendaData.conservador.slice(0, anos), borderColor: 'rgba(59,130,246,1)', backgroundColor: 'rgba(59,130,246,0.3)', fill: tipo === 'line', tension: 0.3 },
+          { label: 'Moderado', data: vendaData.moderado.slice(0, anos), borderColor: 'rgba(16,185,129,1)', backgroundColor: 'rgba(16,185,129,0.3)', fill: tipo === 'line', tension: 0.3 },
+          { label: 'Otimista', data: vendaData.otimista.slice(0, anos), borderColor: 'rgba(234,179,8,1)', backgroundColor: 'rgba(234,179,8,0.3)', fill: tipo === 'line', tension: 0.3 }
         ]
       },
-      options: { 
-        responsive: true, 
-        maintainAspectRatio: false,
-        plugins: { legend: { position: 'top' } }, 
-        scales: { y: { beginAtZero: true, title: { display: true, text: 'Retorno (%)' } } } 
-      }
-    });
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Retorno (%)' } } } }
+    };
 
-    const aluguelCtx = document.getElementById('aluguelChart').getContext('2d');
-    new Chart(aluguelCtx, {
-      type: 'line',
+    const aluguelConfig = {
+      type: tipo,
       data: {
-        labels: ['Ano 1','Ano 2','Ano 3','Ano 4','Ano 5'],
+        labels,
         datasets: [
-          { label: 'Conservador', data: [108,116,125,135,145], borderColor: 'rgba(59,130,246,1)', backgroundColor: 'rgba(59,130,246,0.2)', fill: true, tension: 0.3 },
-          { label: 'Moderado', data: [115,130,148,168,190], borderColor: 'rgba(16,185,129,1)', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.3 },
-          { label: 'Otimista', data: [125,150,180,216,260], borderColor: 'rgba(234,179,8,1)', backgroundColor: 'rgba(234,179,8,0.2)', fill: true, tension: 0.3 }
+          { label: 'Conservador', data: aluguelData.conservador.slice(0, anos), borderColor: 'rgba(59,130,246,1)', backgroundColor: 'rgba(59,130,246,0.3)', fill: tipo === 'line', tension: 0.3 },
+          { label: 'Moderado', data: aluguelData.moderado.slice(0, anos), borderColor: 'rgba(16,185,129,1)', backgroundColor: 'rgba(16,185,129,0.3)', fill: tipo === 'line', tension: 0.3 },
+          { label: 'Otimista', data: aluguelData.otimista.slice(0, anos), borderColor: 'rgba(234,179,8,1)', backgroundColor: 'rgba(234,179,8,0.3)', fill: tipo === 'line', tension: 0.3 }
         ]
       },
-      options: { 
-        responsive: true, 
-        maintainAspectRatio: false,
-        plugins: { legend: { position: 'top' } }, 
-        scales: { y: { beginAtZero: true, title: { display: true, text: 'Retorno (%)' } } } 
-      }
-    });
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Retorno (%)' } } } }
+    };
 
-    // Formulário WhatsApp
-    document.getElementById('investForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const nome = encodeURIComponent(document.getElementById('nome').value);
-      const email = encodeURIComponent(document.getElementById('email').value);
-      const mensagem = encodeURIComponent(document.getElementById('mensagem').value);
-      const fullMessage = `Olá,%20me%20chamo%20${nome}%20e%20meu%20email%20é%20${email}.%20Mensagem:%20${mensagem}`;
-      window.open(`https://wa.me/5512997036301?text=${fullMessage}`, '_blank');
-    });
+    if (vendaChart) vendaChart.destroy();
+    if (aluguelChart) aluguelChart.destroy();
+
+    vendaChart = new Chart(document.getElementById('vendaChart'), vendaConfig);
+    aluguelChart = new Chart(document.getElementById('aluguelChart'), aluguelConfig);
+  }
+
+  // Inicia com 5 anos e gráfico de linha
+  renderCharts(5, 'line');
+
+  // Controle slider
+  document.getElementById('anos').addEventListener('input', (e) => {
+    const anos = parseInt(e.target.value);
+    document.getElementById('anosLabel').innerText = anos + (anos === 1 ? ' ano' : ' anos');
+    const tipo = document.getElementById('tipoGrafico').value;
+    renderCharts(anos, tipo);
+  });
+
+  // Controle tipo de gráfico
+  document.getElementById('tipoGrafico').addEventListener('change', (e) => {
+    const tipo = e.target.value;
+    const anos = parseInt(document.getElementById('anos').value);
+    renderCharts(anos, tipo);
+  });
+
+  // Formulário WhatsApp
+  document.getElementById('investForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nome = encodeURIComponent(document.getElementById('nome').value);
+    const email = encodeURIComponent(document.getElementById('email').value);
+    const mensagem = encodeURIComponent(document.getElementById('mensagem').value);
+    const fullMessage = `Olá,%20me%20chamo%20${nome}%20e%20meu%20email%20é%20${email}.%20Mensagem:%20${mensagem}`;
+    window.open(`https://wa.me/5512997036301?text=${fullMessage}`, '_blank');
+  });
 </script>
 
 </body>
