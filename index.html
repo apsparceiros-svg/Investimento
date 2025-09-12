@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+  <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Investimento em Construção Civil - Litoral Norte SP</title>
@@ -8,8 +8,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     canvas { box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 12px; }
-    input[type=number]::-webkit-outer-spin-button,
-    input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -27,178 +25,416 @@
       <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Construção civil" class="rounded-2xl shadow-lg">
     </div>
   </section>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projeção - Litoral Norte (Revenda / Construção / Aluguel)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <style>
+    canvas { box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-radius: 12px; }
+    /* pequenas melhorias para inputs numéricos em mobile */
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
 
-  <!-- Controles de investimento -->
-  <section class="py-10 px-6 md:px-20 bg-white">
-    <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-6 items-end">
+  <main class="max-w-6xl mx-auto p-6">
 
-      <div>
-        <label class="block text-sm font-medium mb-1">Valor investido (R$)</label>
-        <input id="valorInvestido" type="number" min="0" step="1000" value="1000000" class="w-full px-4 py-2 border rounded-lg text-right" />
-      </div>
+    <header class="mb-8 text-center">
+      <h1 class="text-2xl md:text-3xl font-bold">Projeção de Lucros — Litoral Norte (SP)</h1>
+      <p class="text-sm text-gray-600 mt-2">Insira o valor investido e ajuste período / tipo de gráfico. Valores são estimativas — ajuste as taxas para maior precisão local.</p>
+    </header>
 
-      <div>
-        <label class="block text-sm font-medium mb-1">Período (anos)</label>
-        <div class="flex items-center gap-3">
-          <input id="anos" type="range" min="1" max="10" value="5" class="w-full">
-          <span id="anosLabel" class="font-semibold">5 anos</span>
+    <!-- CONTROLES GLOBAIS -->
+    <section class="bg-white p-6 rounded-2xl shadow mb-8">
+      <div class="grid md:grid-cols-3 gap-4 items-center">
+
+        <!-- Valor investido -->
+        <div>
+          <label class="block text-sm font-medium mb-1">Valor investido (R$)</label>
+          <input id="valorInvestido" type="number" min="0" step="1000" value="1000000"
+                 class="w-full px-4 py-2 border rounded-lg text-right" />
+        </div>
+
+        <!-- Slider anos -->
+        <div class="text-center">
+          <label class="block text-sm font-medium mb-1">Período (anos)</label>
+          <div class="flex items-center justify-center gap-3">
+            <input id="anos" type="range" min="1" max="10" value="5" class="w-48">
+            <span id="anosLabel" class="font-semibold">5 anos</span>
+          </div>
+        </div>
+
+        <!-- Tipo gráfico -->
+        <div class="text-right">
+          <label class="block text-sm font-medium mb-1">Tipo de gráfico</label>
+          <select id="tipoGrafico" class="px-3 py-2 border rounded-lg">
+            <option value="line" selected>Linha</option>
+            <option value="bar">Barras</option>
+          </select>
         </div>
       </div>
 
-      <div>
-        <label class="block text-sm font-medium mb-1">Tipo de gráfico</label>
-        <select id="tipoGrafico" class="w-full px-3 py-2 border rounded-lg">
-          <option value="line" selected>Linha</option>
-          <option value="bar">Barras</option>
-        </select>
+      <!-- Toggle lucro acumulado -->
+      <div class="mt-4 flex items-center gap-3">
+        <input id="mostrarAcumulado" type="checkbox" />
+        <label for="mostrarAcumulado" class="text-sm">Mostrar também série acumulada (cumulativo)</label>
       </div>
 
-    </div>
+      <!-- Painel de configuração de taxas (colapsável) -->
+      <details class="mt-4 p-4 bg-gray-50 border rounded-lg">
+        <summary class="font-medium cursor-pointer">Configurar taxas (opcional) — taxa anual efetiva</summary>
 
-    <div class="mt-4 flex items-center gap-3">
-      <input id="mostrarAcumulado" type="checkbox" />
-      <label for="mostrarAcumulado" class="text-sm">Mostrar também lucro acumulado</label>
-    </div>
-  </section>
+        <p class="text-sm text-gray-600 mt-2">Altere as taxas por cenário para ajustar à realidade do seu lote / bairro.</p>
 
-  <!-- Gráficos -->
-  <section class="py-16 px-6 md:px-20 bg-gray-50">
-    <h2 class="text-3xl font-bold text-center mb-10">Projeção de Lucros (R$)</h2>
+        <div class="grid md:grid-cols-3 gap-4 mt-4">
+          <!-- Revenda -->
+          <div class="p-3 border rounded-lg bg-white">
+            <h4 class="font-semibold mb-2">Revenda (compra & revenda)</h4>
+            <label class="text-xs">Conservador (% a.a.)</label>
+            <input type="number" id="revenda_cons" step="0.1" value="4" class="w-full px-2 py-1 border rounded mt-1" />
+            <label class="text-xs mt-2 block">Moderado (% a.a.)</label>
+            <input type="number" id="revenda_mod" step="0.1" value="7" class="w-full px-2 py-1 border rounded mt-1" />
+            <label class="text-xs mt-2 block">Otimista (% a.a.)</label>
+            <input type="number" id="revenda_opt" step="0.1" value="10" class="w-full px-2 py-1 border rounded mt-1" />
+          </div>
 
-    <div class="grid md:grid-cols-2 gap-10 mb-10">
+          <!-- Construção -->
+          <div class="p-3 border rounded-lg bg-white">
+            <h4 class="font-semibold mb-2">Construção e venda</h4>
+            <label class="text-xs">Conservador (% a.a.)</label>
+            <input type="number" id="constr_cons" step="0.1" value="8" class="w-full px-2 py-1 border rounded mt-1" />
+            <label class="text-xs mt-2 block">Moderado (% a.a.)</label>
+            <input type="number" id="constr_mod" step="0.1" value="15" class="w-full px-2 py-1 border rounded mt-1" />
+            <label class="text-xs mt-2 block">Otimista (% a.a.)</label>
+            <input type="number" id="constr_opt" step="0.1" value="25" class="w-full px-2 py-1 border rounded mt-1" />
+          </div>
 
+          <!-- Aluguel temporada -->
+          <div class="p-3 border rounded-lg bg-white">
+            <h4 class="font-semibold mb-2">Aluguel de temporada</h4>
+            <label class="text-xs">Conservador (% a.a.)</label>
+            <input type="number" id="alug_cons" step="0.1" value="6" class="w-full px-2 py-1 border rounded mt-1" />
+            <label class="text-xs mt-2 block">Moderado (% a.a.)</label>
+            <input type="number" id="alug_mod" step="0.1" value="12" class="w-full px-2 py-1 border rounded mt-1" />
+            <label class="text-xs mt-2 block">Otimista (% a.a.)</label>
+            <input type="number" id="alug_opt" step="0.1" value="20" class="w-full px-2 py-1 border rounded mt-1" />
+          </div>
+        </div>
+
+        <div class="mt-3 flex gap-3">
+          <button id="aplicarTaxas" class="px-4 py-2 bg-green-500 text-white rounded">Aplicar taxas</button>
+          <button id="resetTaxas" class="px-4 py-2 border rounded">Reset defaults</button>
+        </div>
+      </details>
+
+      <p class="text-xs text-gray-500 mt-3">Fontes / referência: relatórios recentes mostram valorização forte no Litoral Norte (ex.: resumo ABRAINC / análises locais) e variação importante em rendimentos de temporada — ajuste as taxas para o seu micro-mercado. (Fontes disponíveis no painel do vendedor.).</p>
+
+    </section>
+
+    <!-- GRÁFICOS: trio -->
+    <section class="grid md:grid-cols-2 gap-6 mb-8">
       <!-- Revenda -->
-      <div class="bg-white p-6 rounded-2xl shadow-md text-center">
-        <h3 class="text-xl font-semibold mb-4">Revenda de Imóveis</h3>
-        <canvas id="revendaChart" class="w-full h-80"></canvas>
-        <button id="exportRevenda" class="mt-4 bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-4 py-2 rounded-xl shadow">Exportar PNG</button>
+      <div class="bg-white p-6 rounded-2xl shadow">
+        <h3 class="text-lg font-semibold text-center mb-3">Revenda de Imóveis (lucro por ano)</h3>
+        <div class="w-full h-64 md:h-80"><canvas id="revendaChart"></canvas></div>
       </div>
 
       <!-- Construção -->
-      <div class="bg-white p-6 rounded-2xl shadow-md text-center">
-        <h3 class="text-xl font-semibold mb-4">Construção e Venda</h3>
-        <canvas id="construcaoChart" class="w-full h-80"></canvas>
-        <button id="exportConstrucao" class="mt-4 bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-4 py-2 rounded-xl shadow">Exportar PNG</button>
+      <div class="bg-white p-6 rounded-2xl shadow">
+        <h3 class="text-lg font-semibold text-center mb-3">Construção e Venda (lucro por ano)</h3>
+        <div class="w-full h-64 md:h-80"><canvas id="construcaoChart"></canvas></div>
       </div>
 
-      <!-- Aluguel -->
-      <div class="md:col-span-2 bg-white p-6 rounded-2xl shadow-md text-center">
-        <h3 class="text-xl font-semibold mb-4">Aluguel de Temporada</h3>
-        <canvas id="aluguelChart" class="w-full h-80"></canvas>
-        <button id="exportAluguel" class="mt-4 bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-4 py-2 rounded-xl shadow">Exportar PNG</button>
+      <!-- Aluguel (large single column on desktop) -->
+      <div class="md:col-span-2 bg-white p-6 rounded-2xl shadow">
+        <h3 class="text-lg font-semibold text-center mb-3">Aluguel de Temporada (lucro por ano)</h3>
+        <div class="w-full h-64 md:h-80"><canvas id="aluguelChart"></canvas></div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <footer class="text-sm text-gray-600 text-center">
+      <p>Observação: as taxas padrão são sugestões baseadas em pesquisas públicas; personalizar as taxas aumenta muito a precisão para um lote/bairro/cidade específicos.</p>
+    </footer>
 
-  <!-- Contato -->
-  <section id="contato" class="py-16 px-6 md:px-20 bg-white">
-    <div class="max-w-2xl mx-auto text-center">
-      <h2 class="text-3xl font-bold mb-6">Garanta seu espaço no crescimento do litoral norte!</h2>
-      <p class="mb-6 text-lg">Entre em contato e receba a proposta completa de investimento.</p>
-      <form id="investForm" class="space-y-4">
-        <input type="text" id="nome" placeholder="Nome" class="w-full px-4 py-3 border rounded-xl" required>
-        <input type="email" id="email" placeholder="E-mail" class="w-full px-4 py-3 border rounded-xl" required>
-        <textarea id="mensagem" placeholder="Mensagem" class="w-full px-4 py-3 border rounded-xl" rows="4" required></textarea>
-        <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-6 py-3 rounded-xl shadow-lg transform hover:-translate-y-1 transition-all duration-300">Quero investir</button>
-      </form>
-    </div>
-  </section>
+  </main>
 
 <script>
+  // Utilitário de formatação BRL
   const fmtBRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
+  // ELEMENTOS
   const inputValor = document.getElementById('valorInvestido');
   const sliderAnos = document.getElementById('anos');
   const anosLabel = document.getElementById('anosLabel');
   const tipoSelect = document.getElementById('tipoGrafico');
   const mostrarAcumulado = document.getElementById('mostrarAcumulado');
 
+  // Taxas inputs
+  const taxasInputs = {
+    revenda: { cons: document.getElementById('revenda_cons'), mod: document.getElementById('revenda_mod'), opt: document.getElementById('revenda_opt') },
+    constr: { cons: document.getElementById('constr_cons'), mod: document.getElementById('constr_mod'), opt: document.getElementById('constr_opt') },
+    alug:   { cons: document.getElementById('alug_cons'), mod: document.getElementById('alug_mod'), opt: document.getElementById('alug_opt') }
+  };
+
+  // Defaults (em % a.a.)
+  const defaults = {
+    revenda: { cons: 4, mod: 7, opt: 10 },
+    constr:  { cons: 8, mod: 15, opt: 25 },
+    alug:    { cons: 6, mod: 12, opt: 20 }
+  };
+
+  // Charts
   let revendaChart, construcaoChart, aluguelChart;
 
-  function lucroAnual(invested, rate, years) {
-    let arr = [], previous = invested;
-    for(let y=1; y<=years; y++){
-      const current = invested*Math.pow(1+rate,y);
-      arr.push(Math.round(current-previous));
-      previous=current;
+  // Gera série de lucro anual incremental (array length = anos)
+  // invested: número, rate: decimal (e.g., 0.07), years: inteiro
+  function lucroAnualIncremental(invested, rate, years) {
+    const arr = [];
+    let previous = invested;
+    for (let y = 1; y <= years; y++) {
+      const current = invested * Math.pow(1 + rate, y);
+      const lucroAno = current - previous;
+      arr.push(Math.round(lucroAno));
+      previous = current;
     }
     return arr;
   }
 
-  function lucroAcumulado(invested, rate, years){
-    let arr=[];
-    for(let y=1; y<=years; y++){
-      arr.push(Math.round(invested*(Math.pow(1+rate,y)-1)));
+  // Gera série acumulada (cumulative profit)
+  function lucroAcumulado(invested, rate, years) {
+    const arr = [];
+    for (let y = 1; y <= years; y++) {
+      const current = invested * Math.pow(1 + rate, y);
+      arr.push(Math.round(current - invested));
     }
     return arr;
   }
 
-  function makeConfig(tipo, labels, datasets){
+  // Cria config Chart.js com formatação BRL
+  function makeConfig(tipo, labels, datasets, showCumulative) {
     return {
       type: tipo,
       data: { labels, datasets },
       options: {
-        responsive:true,
-        maintainAspectRatio:false,
+        responsive: true,
+        maintainAspectRatio: false,
         plugins: {
-          legend:{ position:'top' },
-          tooltip:{
-            callbacks:{
-              label:function(context){ return `${context.dataset.label}: ${fmtBRL.format(context.parsed.y??context.parsed)}`; }
+          legend: { position: 'top' },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                // mostra BRL formatado
+                const val = context.parsed.y ?? context.parsed;
+                return `${context.dataset.label}: ${fmtBRL.format(val)}`;
+              }
             }
           }
         },
-        scales:{ y:{ beginAtZero:true, title:{ display:true, text:'Lucro (R$ por ano)' }, ticks:{ callback:v=>fmtBRL.format(v) } } }
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              callback: function(value) { return fmtBRL.format(value); }
+            },
+            title: { display: true, text: 'Lucro (R$ por ano)' }
+          }
+        }
       }
     };
   }
 
-  function renderAll(){
-    const invested = Number(inputValor.value)||0;
-    const years = Number(sliderAnos.value)||5;
-    anosLabel.textContent = years + (years===1?' ano':' anos');
+  // Renderiza todos os charts com base em inputs atuais
+  function renderAll() {
+    const invested = Number(inputValor.value) || 0;
+    const years = parseInt(sliderAnos.value, 10);
     const tipo = tipoSelect.value;
+    const showCumul = mostrarAcumulado.checked;
 
-    const labels = Array.from({length:years},(_,i)=>`Ano ${i+1}`);
+    anosLabel.innerText = years + (years === 1 ? ' ano' : ' anos');
 
-    // taxas padrão
+    // colher taxas atuais
     const taxas = {
-      revenda:{cons:0.04,mod:0.07,opt:0.10},
-      constr: {cons:0.08,mod:0.15,opt:0.25},
-      alug:{cons:0.06,mod:0.12,opt:0.20}
+      revenda: {
+        cons: Number(taxasInputs.revenda.cons.value) / 100,
+        mod:  Number(taxasInputs.revenda.mod.value) / 100,
+        opt:  Number(taxasInputs.revenda.opt.value) / 100
+      },
+      constr: {
+        cons: Number(taxasInputs.constr.cons.value) / 100,
+        mod:  Number(taxasInputs.constr.mod.value) / 100,
+        opt:  Number(taxasInputs.constr.opt.value) / 100
+      },
+      alug: {
+        cons: Number(taxasInputs.alug.cons.value) / 100,
+        mod:  Number(taxasInputs.alug.mod.value) / 100,
+        opt:  Number(taxasInputs.alug.opt.value) / 100
+      }
     };
 
-    function makeDatasets(rateObj){
-      let datasets = [
-        {label:`Conservador (${(rateObj.cons*100).toFixed(1)}%)`, data:lucroAnual(invested,rateObj.cons,years), borderColor:'rgba(59,130,246,1)', backgroundColor:'rgba(59,130,246,0.35)', fill:tipo==='line', tension:0.3},
-        {label:`Moderado (${(rateObj.mod*100).toFixed(1)}%)`, data:lucroAnual(invested,rateObj.mod,years), borderColor:'rgba(16,185,129,1)', backgroundColor:'rgba(16,185,129,0.35)', fill:tipo==='line', tension:0.3},
-        {label:`Otimista (${(rateObj.opt*100).toFixed(1)}%)`, data:lucroAnual(invested,rateObj.opt,years), borderColor:'rgba(234,179,8,1)', backgroundColor:'rgba(234,179,8,0.35)', fill:tipo==='line', tension:0.3}
-      ];
-      if(mostrarAcumulado.checked){
-        datasets.push({label:'Acumulado (Moderado)', data:lucroAcumulado(invested,rateObj.mod,years), borderColor:'rgba(120,90,250,1)', backgroundColor:'rgba(120,90,250,0.15)', fill:false, borderDash:[6,4], tension:0.2});
+    const labels = Array.from({length: years}, (_,i) => `Ano ${i+1}`);
+
+    // prepara datasets para cada chart (lucro anual incremental)
+    const revendaDatasets = [
+      {
+        label: `Conservador (${(taxas.revenda.cons*100).toFixed(1)}% a.a.)`,
+        data: lucroAnualIncremental(invested, taxas.revenda.cons, years),
+        borderColor: 'rgba(59,130,246,1)',
+        backgroundColor: 'rgba(59,130,246,0.35)',
+        fill: tipo === 'line',
+        tension: 0.3
+      },
+      {
+        label: `Moderado (${(taxas.revenda.mod*100).toFixed(1)}% a.a.)`,
+        data: lucroAnualIncremental(invested, taxas.revenda.mod, years),
+        borderColor: 'rgba(16,185,129,1)',
+        backgroundColor: 'rgba(16,185,129,0.35)',
+        fill: tipo === 'line',
+        tension: 0.3
+      },
+      {
+        label: `Otimista (${(taxas.revenda.opt*100).toFixed(1)}% a.a.)`,
+        data: lucroAnualIncremental(invested, taxas.revenda.opt, years),
+        borderColor: 'rgba(234,179,8,1)',
+        backgroundColor: 'rgba(234,179,8,0.35)',
+        fill: tipo === 'line',
+        tension: 0.3
       }
-      return datasets;
+    ];
+
+    const constrDatasets = [
+      {
+        label: `Conservador (${(taxas.constr.cons*100).toFixed(1)}% a.a.)`,
+        data: lucroAnualIncremental(invested, taxas.constr.cons, years),
+        borderColor: 'rgba(99,102,241,1)',
+        backgroundColor: 'rgba(99,102,241,0.35)',
+        fill: tipo === 'line',
+        tension: 0.3
+      },
+      {
+        label: `Moderado (${(taxas.constr.mod*100).toFixed(1)}% a.a.)`,
+        data: lucroAnualIncremental(invested, taxas.constr.mod, years),
+        borderColor: 'rgba(239,68,68,1)',
+        backgroundColor: 'rgba(239,68,68,0.35)',
+        fill: tipo === 'line',
+        tension: 0.3
+      },
+      {
+        label: `Otimista (${(taxas.constr.opt*100).toFixed(1)}% a.a.)`,
+        data: lucroAnualIncremental(invested, taxas.constr.opt, years),
+        borderColor: 'rgba(253,224,71,1)',
+        backgroundColor: 'rgba(253,224,71,0.35)',
+        fill: tipo === 'line',
+        tension: 0.3
+      }
+    ];
+
+    const alugDatasets = [
+      {
+        label: `Conservador (${(taxas.alug.cons*100).toFixed(1)}% a.a.)`,
+        data: lucroAnualIncremental(invested, taxas.alug.cons, years),
+        borderColor: 'rgba(34,197,94,1)',
+        backgroundColor: 'rgba(34,197,94,0.35)',
+        fill: tipo === 'line',
+        tension: 0.3
+      },
+      {
+        label: `Moderado (${(taxas.alug.mod*100).toFixed(1)}% a.a.)`,
+        data: lucroAnualIncremental(invested, taxas.alug.mod, years),
+        borderColor: 'rgba(14,165,233,1)',
+        backgroundColor: 'rgba(14,165,233,0.35)',
+        fill: tipo === 'line',
+        tension: 0.3
+      },
+      {
+        label: `Otimista (${(taxas.alug.opt*100).toFixed(1)}% a.a.)`,
+        data: lucroAnualIncremental(invested, taxas.alug.opt, years),
+        borderColor: 'rgba(249,115,22,1)',
+        backgroundColor: 'rgba(249,115,22,0.35)',
+        fill: tipo === 'line',
+        tension: 0.3
+      }
+    ];
+
+    // destruir charts existentes
+    if (revendaChart) revendaChart.destroy();
+    if (construcaoChart) construcaoChart.destroy();
+    if (aluguelChart) aluguelChart.destroy();
+
+    // criar configs (se marcar acumulado, adicionamos séries acumuladas extras)
+    const revConfig = makeConfig(tipo, labels, revendaDatasets, mostrarAcumulado.checked);
+    const constrConfig = makeConfig(tipo, labels, constrDatasets, mostrarAcumulado.checked);
+    const alugConfig = makeConfig(tipo, labels, alugDatasets, mostrarAcumulado.checked);
+
+    // if user wants acumulado, adiciona um dataset adicional por chart (cumulative moderate)
+    if (mostrarAcumulado.checked) {
+      revConfig.data.datasets.push({
+        label: 'Acumulado (Moderado)',
+        data: lucroAcumulado(invested, taxas.revenda.mod, labels.length),
+        borderColor: 'rgba(120,90,250,1)',
+        backgroundColor: 'rgba(120,90,250,0.15)',
+        borderDash: [6,4],
+        fill: false,
+        tension: 0.2,
+        yAxisID: undefined
+      });
+
+      constrConfig.data.datasets.push({
+        label: 'Acumulado (Moderado)',
+        data: lucroAcumulado(invested, taxas.constr.mod, labels.length),
+        borderColor: 'rgba(200,80,60,1)',
+        backgroundColor: 'rgba(200,80,60,0.12)',
+        borderDash: [6,4],
+        fill: false,
+        tension: 0.2
+      });
+
+      alugConfig.data.datasets.push({
+        label: 'Acumulado (Moderado)',
+        data: lucroAcumulado(invested, taxas.alug.mod, labels.length),
+        borderColor: 'rgba(40,120,80,1)',
+        backgroundColor: 'rgba(40,120,80,0.12)',
+        borderDash: [6,4],
+        fill: false,
+        tension: 0.2
+      });
     }
 
-    if(revendaChart) revendaChart.destroy();
-    if(construcaoChart) construcaoChart.destroy();
-    if(aluguelChart) aluguelChart.destroy();
-
-    revendaChart = new Chart(document.getElementById('revendaChart'), makeConfig(tipo,labels,makeDatasets(taxas.revenda)));
-    construcaoChart = new Chart(document.getElementById('construcaoChart'), makeConfig(tipo,labels,makeDatasets(taxas.constr)));
-    aluguelChart = new Chart(document.getElementById('aluguelChart'), makeConfig(tipo,labels,makeDatasets(taxas.alug)));
+    // gerar charts
+    revendaChart = new Chart(document.getElementById('revendaChart'), revConfig);
+    construcaoChart = new Chart(document.getElementById('construcaoChart'), constrConfig);
+    aluguelChart = new Chart(document.getElementById('aluguelChart'), alugConfig);
   }
 
+  // Apply / reset taxas
+  document.getElementById('aplicarTaxas').addEventListener('click', () => {
+    // validar e renderizar
+    renderAll();
+  });
+  document.getElementById('resetTaxas').addEventListener('click', () => {
+    // reset DOM inputs para defaults
+    taxasInputs.revenda.cons.value = defaults.revenda.cons;
+    taxasInputs.revenda.mod.value  = defaults.revenda.mod;
+    taxasInputs.revenda.opt.value  = defaults.revenda.opt;
+    taxasInputs.constr.cons.value  = defaults.constr.cons;
+    taxasInputs.constr.mod.value   = defaults.constr.mod;
+    taxasInputs.constr.opt.value   = defaults.constr.opt;
+    taxasInputs.alug.cons.value    = defaults.alug.cons;
+    taxasInputs.alug.mod.value     = defaults.alug.mod;
+    taxasInputs.alug.opt.value     = defaults.alug.opt;
+    renderAll();
+  });
+
+  // Listeners: atualiza em tempo real
   inputValor.addEventListener('input', renderAll);
   sliderAnos.addEventListener('input', renderAll);
   tipoSelect.addEventListener('change', renderAll);
   mostrarAcumulado.addEventListener('change', renderAll);
 
-  // Exportar PNG
-  document.getElementById('exportRevenda').addEventListener('click',()=>{ const url=revendaChart.toBase64Image(); const a=document.createElement('a'); a.href=url; a.download='revenda.png'; a.click(); });
-  document.getElementById('exportConstrucao').addEventListener('click',()=>{ const url=construcaoChart.toBase64Image(); const a=document.createElement('a'); a.href=url; a.download='construcao.png'; a.click(); });
-  document.getElementById('exportAluguel').addEventListener('click',()=>{ const url=aluguelChart.toBase64Image(); const a=document.createElement('a'); a.href=url; a.download='aluguel.png'; a.click(); });
+  // inicial
+  renderAll();
 
   // Formulário WhatsApp
   document.getElementById('investForm').addEventListener('submit', function(e) {
@@ -209,8 +445,6 @@
     const fullMessage = `Olá,%20me%20chamo%20${nome}%20e%20meu%20email%20é%20${email}.%20Mensagem:%20${mensagem}`;
     window.open(`https://wa.me/5512997036301?text=${fullMessage}`, '_blank');
   });
-
-  renderAll();
 </script>
 
 </body>
