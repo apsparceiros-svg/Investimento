@@ -291,7 +291,7 @@ function scenarioOverride(s){
  if(mode==='temporada')return {...b,occupancy:Math.min(100,b.occupancy*f.occupancy),growth:b.growth+f.growth};
  return b;
 }
-function calculateForScenario(s){return calculate(mode,s,scenarioOverride(s));}
+function calculateForScenario(s){return calculate(mode, s);}
 function updateKpis(r){
  const labels=mode==='temporada'?['Capital total aplicado','Resultado acumulado estimado','ROI total estimado','Patrimônio + receitas']:mode==='construcao'?['Custo total do empreendimento','Lucro líquido estimado','ROI do empreendimento','Receita líquida de vendas']:['Capital total aplicado','Lucro líquido estimado','ROI estimado','Valor líquido de venda'];
  const values=[brl(r.invested),brl(r.profit),pct(r.roi),brl(r.final)];
