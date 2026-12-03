@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101214">
+<meta name="description" content="APS PARCEIROS — Plataforma de simulação e análise de investimentos imobiliários no Litoral Norte de São Paulo.">
+<title>APS PARCEIROS | Inteligência em Investimentos Imobiliários</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#101214;--panel:#181b1e;--panel2:#202428;--line:#30363b;--text:#f1f2f2;--muted:#9ba3a9;--gold:#c9a86a;--gold2:#e0c48d;--green:#58bd8b;--red:#e27d78;--blue:#80aee8;--radius:16px;--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 28px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(16,18,20,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand-name{font:800 16px Manrope;letter-spacing:1.5px;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0}.nav{display:flex;gap:24px}.nav a{font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}.nav a:hover{color:var(--gold2)}
+.btn{border:1px solid var(--line);border-radius:10px;padding:10px 15px;background:var(--panel2);color:var(--text);font-weight:700;font-size:12px;transition:.2s;white-space:nowrap}.btn:hover{border-color:var(--gold);transform:translateY(-1px)}.btn-gold{background:var(--gold);border-color:var(--gold);color:#171717}.btn-gold:hover{background:var(--gold2)}.btn-small{padding:8px 12px}
+.hero{padding:52px 0 32px;display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:end}.eyebrow{color:var(--gold2);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.hero h1{font:800 clamp(30px,4vw,48px)/1.12 Manrope;margin:12px 0 14px;max-width:760px;letter-spacing:-1.6px;text-wrap:balance}.hero h1 span{color:var(--gold2)}.hero p{color:var(--muted);max-width:700px;margin:0;font-size:15px}.hero-aside{border:1px solid var(--line);background:linear-gradient(145deg,#202428,#151719);border-radius:var(--radius);padding:20px}.hero-aside strong{display:block;font:700 13px Manrope;color:var(--gold2);margin-bottom:6px}.hero-aside p{font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:20px 0 14px}.section-head h2{font:700 19px Manrope;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:4px 0 0}.meta-line{font-size:12px;color:var(--muted)}.meta-line strong{color:var(--gold2)}
+.workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.sidebar{padding:20px;position:sticky;top:88px}.panel-title{font:700 14px Manrope;margin:0 0 14px}
+.field{margin-bottom:14px}.field label,.field-label-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:#c7cdd1;font-weight:600;margin-bottom:6px}.field small{display:block;margin-top:5px;color:var(--muted);font-weight:400;font-size:11px;font-variant-numeric:tabular-nums}.field input,.field select,.field textarea{width:100%;background:#111416;border:1px solid #363d42;color:var(--text);border-radius:9px;padding:10px 11px;outline:none;min-width:0;font-variant-numeric:tabular-nums}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field-grid .field{min-width:0;margin-bottom:0}.divider{height:1px;background:var(--line);margin:16px 0}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.inline-link{background:none;border:0;padding:0;color:var(--gold);font-size:10px;font-weight:600;text-decoration:underline;text-underline-offset:2px}.inline-link:hover{color:var(--gold2)}
+.renovation-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.renovation-sub{font-size:11px;color:var(--muted);margin:2px 0 0}
+.switch-btn{border:1px solid var(--line);background:#131618;color:var(--muted);border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;min-height:34px}.switch-btn.active{border-color:var(--gold);background:rgba(201,168,106,.15);color:var(--gold2)}
+.renovation-box{margin-top:12px;border:1px solid var(--line);background:#131618;border-radius:12px;padding:12px}.renovation-net{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:18px}.tab{border:1px solid var(--line);background:#131618;color:var(--muted);border-radius:10px;padding:10px 6px;font-size:11px;font-weight:700}.tab.active{background:rgba(201,168,106,.13);border-color:var(--gold);color:var(--gold2)}.tab span{display:block;font-size:16px;margin-bottom:4px}
+.maincol{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{padding:17px 18px;min-width:0}.kpi-label{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase}.kpi-value{font:800 clamp(17px,2vw,24px) Manrope;margin:8px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.kpi-foot{font-size:10px;color:var(--muted)}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.gold{color:var(--gold2)}
+.content-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}.card{padding:19px;min-width:0}.card-head{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:14px}.card-head h3{font:700 13px Manrope;margin:0}.card-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.chart-wrap{height:270px;position:relative}
+.scenario-list{display:grid;gap:9px}.scenario{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;background:#131618;border:1px solid var(--line);border-radius:11px;padding:11px 12px;width:100%;text-align:left;color:var(--text)}.scenario.selected{border-color:var(--gold);background:rgba(201,168,106,.08)}.dot{width:9px;height:9px;border-radius:2px}.scenario-name{font-size:12px;font-weight:700}.scenario-desc{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.scenario-value{text-align:right;font:700 12px Manrope;font-variant-numeric:tabular-nums}.scenario-roi{font-size:10px;color:var(--muted);text-align:right}
+.metrics-table{width:100%;border-collapse:collapse;font-size:11px}.metrics-table td{padding:9px 4px;border-bottom:1px solid var(--line)}.metrics-table tr:last-child td{border-bottom:0}.metrics-table td:first-child{color:var(--muted)}.metrics-table td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.table-wrap{overflow:auto}.cash-table{width:100%;border-collapse:collapse;min-width:900px;font-size:11px}.cash-table th,.cash-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.cash-table th:first-child,.cash-table td:first-child{text-align:left}.cash-table th{color:var(--muted);font-weight:600;background:#141719}.cash-table td{font-variant-numeric:tabular-nums}
+.callout{padding:14px 16px;border:1px solid rgba(201,168,106,.35);background:rgba(201,168,106,.07);border-radius:12px;color:#d9d0bf;font-size:11px;margin-top:14px}.callout strong{color:var(--gold2)}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.contact{padding:26px;margin:32px 0;background:linear-gradient(135deg,#1c2023,#141719);border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-columns:1fr 1fr;gap:25px}.contact h2{font:800 23px Manrope;margin:8px 0}.contact p{color:var(--muted);font-size:12px}.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.contact-form input,.contact-form select,.contact-form textarea{width:100%;background:#101315;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px;font-size:12px}.contact-form textarea{grid-column:1/-1;min-height:75px;resize:vertical}.contact-form button{grid-column:1/-1}
+.wa-preview{margin-top:12px;border:1px solid rgba(201,168,106,.4);background:#131618;border-radius:12px;padding:14px}.wa-preview pre{margin:8px 0 0;background:#101214;padding:10px;border-radius:8px;font-size:11px;color:#c7cdd1;white-space:pre-wrap;font-family:inherit;max-height:130px;overflow:auto}.wa-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.wa-link{display:inline-flex;align-items:center;text-decoration:none;background:var(--green);color:#101214;font-weight:700;font-size:12px;padding:9px 14px;border-radius:8px}
+.footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:var(--gold2)}
+.hidden{display:none!important}.section{scroll-margin-top:96px}
+@media(max-width:1050px){.workspace{grid-template-columns:300px minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.nav{display:none}}
+@media(max-width:760px){.shell{padding:0 15px}.topbar-inner{height:62px}.hero{padding:32px 0 20px;grid-template-columns:1fr}.hero-aside{display:none}.workspace{grid-template-columns:1fr}.sidebar{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:13px}.kpi-value{font-size:17px}.content-grid,.bottom-grid{grid-template-columns:1fr}.contact{grid-template-columns:1fr;padding:20px}.toolbar{align-items:start;flex-direction:column}.contact-form{grid-template-columns:1fr}.contact-form textarea,.contact-form button{grid-column:auto}.chart-wrap{height:240px}.section-head{align-items:start;flex-direction:column}}
+@media print{body{background:#fff;color:#111}.topbar,.sidebar,.contact,.no-print{display:none!important}.shell{max-width:none;padding:0}.hero{padding:10px 0}.hero p,.section-head p,.kpi-foot,.card-head p{color:#555}.panel,.kpi,.card{background:#fff;border:1px solid #ddd;box-shadow:none;break-inside:avoid}.workspace{display:block}.maincol{width:100%}.kpi-label,.metrics-table td:first-child{color:#555}.kpi-value{color:#111}.scenario{background:#fff;border-color:#ddd;color:#111}.scenario-desc,.scenario-roi{color:#555}.content-grid,.bottom-grid{break-inside:avoid}.footer{color:#555}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand-name" href="#simulador">APS PARCEIROS</a>
+    <nav class="nav">
+      <a href="#simulador">Simulador</a>
+      <a href="#analise">Análise financeira</a>
+      <a href="#fluxo">Fluxo de caixa</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-gold" href="#contato" style="text-decoration:none">Falar com especialista</a>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Plataforma de inteligência imobiliária · Engenharia &amp; Investimentos</div>
+      <h1>Transforme oportunidades em <span>decisões bem planejadas.</span></h1>
+      <p>Simule cenários, avalie compras abaixo do mercado com opção de reforma e compare estratégias de investimento imobiliário no Litoral Norte de São Paulo.</p>
+    </div>
+    <aside class="hero-aside">
+      <strong>Análise · Planejamento · Gestão</strong>
+      <p>Visão estruturada do potencial econômico do seu projeto, com premissas editáveis, deságio de aquisição e impacto de reforma em tempo real — sem promessa de rentabilidade.</p>
+    </aside>
+  </section>
+
+  <div class="section-head section" id="simulador">
+    <div><h2>Simulador de investimento</h2><p>Escolha uma estratégia e informe os dados reais do projeto.</p></div>
+    <div class="meta-line">Modelo interativo · <strong>Cálculo em tempo real</strong></div>
+  </div>
+
+  <div class="workspace">
+    <aside class="panel sidebar">
+      <h3 class="panel-title">01. Estratégia</h3>
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-mode="revenda"><span>⌂</span>Compra &amp;<br>revenda</button>
+        <button class="tab" type="button" data-mode="construcao"><span>▦</span>Construção<br>e venda</button>
+        <button class="tab" type="button" data-mode="temporada"><span>⌑</span>Temporada</button>
+      </div>
+
+      <div id="form-revenda" class="mode-form">
+        <h3 class="panel-title">Dados da compra e revenda</h3>
+        <div class="field">
+          <label for="rCompra">Custo de aquisição / compra (R$)</label>
+          <input id="rCompra" type="number" min="0" step="1000" value="350000">
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="rMercado" style="margin:0">Valor real do imóvel / mercado (R$)</label>
+            <button class="inline-link" type="button" id="rIgualarMercadoBtn">Igualar à compra</button>
+          </div>
+          <input id="rMercado" type="number" min="0" step="1000" value="430000">
+          <small id="rDesagioInfo"></small>
+        </div>
+
+        <div class="divider"></div>
+        <div class="renovation-head">
+          <div>
+            <h3 class="panel-title" style="margin:0">Opção de reforma</h3>
+            <p class="renovation-sub">Incluir obra para valorização ou revenda</p>
+          </div>
+          <button type="button" class="switch-btn active" id="rReformaToggle" aria-pressed="true">Ativa</button>
+        </div>
+
+        <div id="rReformaBox" class="renovation-box">
+          <div class="field-grid">
+            <div class="field">
+              <label for="rReformaCusto">Custo da reforma (R$)</label>
+              <input id="rReformaCusto" type="number" min="0" step="1000" value="45000">
+            </div>
+            <div class="field">
+              <label for="rReformaValor">Valor agregado (R$)</label>
+              <input id="rReformaValor" type="number" min="0" step="1000" value="75000">
+            </div>
+          </div>
+          <div class="renovation-net">
+            <span style="color:var(--muted)">Ganho líquido da reforma:</span>
+            <strong id="rReformaNet" class="positive">+R$ 30.000</strong>
+          </div>
+          <p class="hint">O custo entra no capital aplicado e o valor agregado soma ao valor real para projetar a revenda. Deixe valor agregado em R$ 0 se o valor real acima já considerar o imóvel reformado.</p>
+        </div>
+
+        <div class="divider"></div>
+        <div class="field-grid" style="margin-bottom:14px">
+          <div class="field"><label for="rAquisicao">Custos aquisição (%)</label><input id="rAquisicao" type="number" min="0" step=".1" value="5"></div>
+          <div class="field"><label for="rValorizacao">Valorização anual (%)</label><input id="rValorizacao" type="number" min="-50" step=".1" value="7"></div>
+        </div>
+        <div class="field-grid" style="margin-bottom:14px">
+          <div class="field"><label for="rPrazo">Prazo (anos)</label><input id="rPrazo" type="number" min="0.5" max="30" step="0.5" value="3"></div>
+          <div class="field"><label for="rVenda">Despesas na venda (%)</label><input id="rVenda" type="number" min="0" step=".1" value="6"></div>
+        </div>
+        <div class="field"><label for="rOutras">Outras despesas totais (R$)</label><input id="rOutras" type="number" min="0" step="500" value="5000"></div>
+
+        <div class="divider"></div>
+        <h3 class="panel-title">IPTU e condomínio durante a posse</h3>
+        <div class="field-grid">
+          <div class="field"><label for="rIptu">IPTU mensal (R$)</label><input id="rIptu" type="number" min="0" step="10" value="0"><small id="rIptuTotal">Total no prazo: R$ 0</small></div>
+          <div class="field"><label for="rCondominio">Condomínio mensal (R$)</label><input id="rCondominio" type="number" min="0" step="10" value="0"><small id="rCondominioTotal">Total no prazo: R$ 0</small></div>
+        </div>
+        <p class="hint">Os valores mensais são multiplicados pelos meses de posse (prazo × 12) e entram nos custos totais da operação.</p>
+      </div>
+
+      <div id="form-construcao" class="mode-form hidden">
+        <h3 class="panel-title">Dados do empreendimento</h3>
+        <div class="field"><label for="cTerreno">Valor do terreno (R$)</label><input id="cTerreno" type="number" min="0" step="1000" value="250000"></div>
+        <div class="field-grid" style="margin-bottom:14px">
+          <div class="field"><label for="cArea">Área construída (m²)</label><input id="cArea" type="number" min="0" step="1" value="300"></div>
+          <div class="field"><label for="cCusto">Custo por m² (R$)</label><input id="cCusto" type="number" min="0" step="50" value="2800"></div>
+        </div>
+        <div class="field-grid" style="margin-bottom:14px">
+          <div class="field"><label for="cUnidades">Qtd. de unidades</label><input id="cUnidades" type="number" min="1" step="1" value="3"></div>
+          <div class="field"><label for="cVendaUn">Venda / unidade (R$)</label><input id="cVendaUn" type="number" min="0" step="1000" value="520000"></div>
+        </div>
+        <div class="field-grid" style="margin-bottom:14px">
+          <div class="field"><label for="cIndiretos">Projetos/doc. (%)</label><input id="cIndiretos" type="number" min="0" step=".1" value="8"></div>
+          <div class="field"><label for="cContingencia">Contingência (%)</label><input id="cContingencia" type="number" min="0" step=".1" value="8"></div>
+        </div>
+        <div class="field-grid" style="margin-bottom:14px">
+          <div class="field"><label for="cImpostos">Impostos e vendas (%)</label><input id="cImpostos" type="number" min="0" step=".1" value="8"></div>
+          <div class="field"><label for="cPrazo">Prazo (meses)</label><input id="cPrazo" type="number" min="1" max="120" value="18"></div>
+        </div>
+        <div class="divider"></div>
+        <h3 class="panel-title">IPTU e condomínio durante a obra</h3>
+        <div class="field-grid">
+          <div class="field"><label for="cIptu">IPTU mensal (R$)</label><input id="cIptu" type="number" min="0" step="10" value="0"><small id="cIptuTotal">Total no prazo: R$ 0</small></div>
+          <div class="field"><label for="cCondominio">Condomínio mensal (R$)</label><input id="cCondominio" type="number" min="0" step="10" value="0"><small id="cCondominioTotal">Total no prazo: R$ 0</small></div>
+        </div>
+        <p class="hint">Indiretos e contingência incidem sobre terreno + custo direto da obra. Impostos e vendas incidem sobre a receita bruta estimada.</p>
+      </div>
+
+      <div id="form-temporada" class="mode-form hidden">
+        <h3 class="panel-title">Dados da locação</h3>
+        <div class="field"><label for="tImovel">Valor do imóvel / capital aplicado (R$)</label><input id="tImovel" type="number" min="0" step="1000" value="600000"></div>
+        <div class="field-grid" style="margin-bottom:14px">
+          <div class="field"><label for="tDiaria">Diária média (R$)</label><input id="tDiaria" type="number" min="0" step="10" value="450"></div>
+          <div class="field"><label for="tOcupacao">Ocupação média (%)</label><input id="tOcupacao" type="number" min="0" max="100" step="1" value="45"></div>
+        </div>
+        <div class="field-grid" style="margin-bottom:14px">
+          <div class="field"><label for="tDespesas">Despesas oper. (%)</label><input id="tDespesas" type="number" min="0" max="100" step=".5" value="30"></div>
+          <div class="field"><label for="tValorizacao">Valorização anual (%)</label><input id="tValorizacao" type="number" min="-50" step=".1" value="5"></div>
+        </div>
+        <div class="field-grid" style="margin-bottom:14px">
+          <div class="field"><label for="tPrazo">Prazo (anos)</label><input id="tPrazo" type="number" min="1" max="30" value="5"></div>
+          <div class="field"><label for="tInicial">Custos iniciais (R$)</label><input id="tInicial" type="number" min="0" step="500" value="15000"></div>
+        </div>
+        <div class="divider"></div>
+        <h3 class="panel-title">Despesas fixas do imóvel</h3>
+        <div class="field-grid">
+          <div class="field"><label for="tIptu">IPTU mensal (R$)</label><input id="tIptu" type="number" min="0" step="10" value="180"><small id="tIptuAnnual">Total anual: R$ 2.160</small></div>
+          <div class="field"><label for="tCondominio">Condomínio mensal (R$)</label><input id="tCondominio" type="number" min="0" step="10" value="650"><small id="tCondominioAnnual">Total anual: R$ 7.800</small></div>
+        </div>
+        <p class="hint">IPTU e condomínio são multiplicados por 12 e descontados da receita operacional em todos os anos projetados.</p>
+      </div>
+
+      <div class="divider"></div>
+      <h3 class="panel-title">02. Cenários de mercado</h3>
+      <div class="field">
+        <label for="cenario">Cenário selecionado</label>
+        <select id="cenario">
+          <option value="moderado">Moderado — premissa central</option>
+          <option value="conservador">Conservador — menor desempenho</option>
+          <option value="otimista">Otimista — maior desempenho</option>
+        </select>
+      </div>
+      <p class="hint">Os cenários alteram as premissas de valorização e ocupação conforme a modalidade. Os resultados são recalculados automaticamente.</p>
+      <div class="divider"></div>
+      <button class="btn btn-gold" type="button" style="width:100%" id="resetBtn">Restaurar valores de exemplo</button>
+      <p class="hint" style="margin-top:10px">Todos os valores são editáveis. Não constituem avaliação imobiliária nem garantia de resultado.</p>
+    </aside>
+
+    <section class="maincol">
+      <div class="toolbar">
+        <div class="meta-line" id="toolbarMeta">Modalidade: <strong>Compra &amp; revenda</strong> · Cenário: <strong>Moderado</strong></div>
+        <button class="btn btn-small no-print" type="button" onclick="window.print()">↓ Exportar relatório / PDF</button>
+      </div>
+
+      <div class="kpis">
+        <article class="panel kpi"><div class="kpi-label" id="kpi1Label">Capital total aplicado</div><div class="kpi-value" id="kpi1">—</div><div class="kpi-foot">Investimento e custos considerados</div></article>
+        <article class="panel kpi"><div class="kpi-label" id="kpi2Label">Lucro líquido estimado</div><div class="kpi-value" id="kpi2">—</div><div class="kpi-foot" id="kpi2Foot">Após despesas informadas</div></article>
+        <article class="panel kpi"><div class="kpi-label" id="kpi3Label">ROI estimado</div><div class="kpi-value" id="kpi3">—</div><div class="kpi-foot">Retorno sobre o capital aplicado</div></article>
+        <article class="panel kpi"><div class="kpi-label" id="kpi4Label">Valor líquido de venda</div><div class="kpi-value" id="kpi4">—</div><div class="kpi-foot" id="kpi4Foot">Após despesas de venda informadas</div></article>
+      </div>
+
+      <div class="content-grid section" id="analise">
+        <article class="panel card">
+          <div class="card-head"><div><h3>Projeção financeira</h3><p id="chartSubtitle">Evolução estimada ao longo do período</p></div><span class="meta-line">Valores em R$</span></div>
+          <div class="chart-wrap"><canvas id="projectionChart" aria-label="Gráfico de projeção financeira"></canvas></div>
+        </article>
+        <article class="panel card">
+          <div class="card-head"><div><h3>Comparativo de cenários</h3><p>Resultado líquido estimado em cada hipótese</p></div></div>
+          <div class="scenario-list" id="scenarioList"></div>
+          <div class="divider"></div>
+          <table class="metrics-table" id="metricsTable"></table>
+        </article>
+      </div>
+
+      <div class="bottom-grid">
+        <article class="panel card">
+          <div class="card-head"><div><h3>Composição do investimento</h3><p>Distribuição dos principais custos considerados</p></div></div>
+          <div class="chart-wrap"><canvas id="costChart" aria-label="Gráfico de composição de custos"></canvas></div>
+        </article>
+        <article class="panel card">
+          <div class="card-head"><div><h3>Leitura da simulação</h3><p>Resumo automático das premissas e resultados</p></div></div>
+          <div id="analysisText" class="hint" style="font-size:12px;line-height:1.75;margin:0"></div>
+          <div class="callout"><strong>Importante:</strong> simulação indicativa. Não considera automaticamente financiamento, custo de oportunidade, inflação ou particularidades tributárias (como ganho de capital). Inclua esses itens na análise profissional do empreendimento.</div>
+        </article>
+      </div>
+
+      <article class="panel card section" id="fluxo" style="margin-top:14px">
+        <div class="card-head"><div><h3>Fluxo financeiro projetado</h3><p>Resumo anual simplificado da estratégia selecionada</p></div><span class="meta-line">Projeção</span></div>
+        <div class="table-wrap"><table class="cash-table"><thead id="cashHead"></thead><tbody id="cashBody"></tbody></table></div>
+      </article>
+    </section>
+  </div>
+
+  <section class="contact section" id="contato">
+    <div>
+      <div class="eyebrow">Próximo passo</div>
+      <h2>Seu projeto merece uma análise estruturada.</h2>
+      <p>Converse com a APS PARCEIROS sobre avaliação de oportunidades abaixo do mercado, orçamento de reforma, construção e gestão de obras no Litoral Norte de São Paulo.</p>
+      <p><strong style="color:var(--gold2)">APS PARCEIROS</strong><br>Engenharia, construção e gestão de investimentos imobiliários.</p>
+    </div>
+    <div>
+      <form class="contact-form" id="leadForm">
+        <input id="leadNome" type="text" placeholder="Seu nome" required>
+        <input id="leadEmail" type="email" placeholder="Seu e-mail" required>
+        <input id="leadCidade" type="text" placeholder="Cidade / região">
+        <select id="leadInteresse">
+          <option value="Quero investir">Quero investir</option>
+          <option value="Quero reformar para revenda">Quero reformar para revenda</option>
+          <option value="Quero construir">Quero construir</option>
+          <option value="Quero vender um imóvel">Quero vender um imóvel</option>
+          <option value="Quero gestão de obra">Quero gestão de obra</option>
+        </select>
+        <textarea id="leadMensagem" placeholder="Conte brevemente sobre seu projeto ou investimento"></textarea>
+        <button class="btn btn-gold" type="submit">Preparar solicitação para WhatsApp</button>
+        <span class="hint" style="grid-column:1/-1;margin:0">Ao enviar, seus dados são reunidos em uma mensagem pronta para o WhatsApp. Nenhuma informação é armazenada em servidor.</span>
+      </form>
+      <div id="waPreviewBox" class="wa-preview hidden">
+        <strong style="font-size:12px;color:var(--gold2)">Mensagem pronta com os dados da simulação:</strong>
+        <pre id="waPreviewText"></pre>
+        <div class="wa-actions">
+          <a id="waDirectLink" class="wa-link" href="#" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>
+          <button type="button" class="btn btn-small" id="waCopyBtn">Copiar mensagem</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><strong>APS PARCEIROS</strong> · Engenharia e inteligência imobiliária</div>
+    <div>Simulações estimativas · Resultados não garantidos · © <span id="year"></span></div>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const brl = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(Number.isFinite(v)?v:0);
+const pct = v => (Number.isFinite(v)?v:0).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1})+'%';
+const num = id => Math.max(0, Number($(id).value)||0);
+let mode='revenda', includeRenovation=true, projectionChart=null, costChart=null, currentResult=null;
+
+const defaults = {
+  rCompra:350000, rMercado:430000, rReformaCusto:45000, rReformaValor:75000,
+  rAquisicao:5, rValorizacao:7, rPrazo:3, rVenda:6, rOutras:5000, rIptu:0, rCondominio:0,
+  cTerreno:250000, cArea:300, cCusto:2800, cUnidades:3, cVendaUn:520000, cIndiretos:8, cContingencia:8, cImpostos:8, cPrazo:18, cIptu:0, cCondominio:0,
+  tImovel:600000, tDiaria:450, tOcupacao:45, tDespesas:30, tValorizacao:5, tPrazo:5, tInicial:15000, tIptu:180, tCondominio:650
+};
+
+const scenarioFactors={conservador:{growth:-2,occupancy:.82},moderado:{growth:0,occupancy:1},otimista:{growth:2,occupancy:1.12}};
+const scenarioNames={conservador:'Conservador',moderado:'Moderado',otimista:'Otimista'};
+const modeNames={revenda:'Compra & revenda',construcao:'Construção e venda',temporada:'Aluguel de temporada'};
+const colors={conservador:'#80aee8',moderado:'#c9a86a',otimista:'#58bd8b'};
+const doughnutColors=['#c9a86a','#58bd8b','#80aee8','#b28ad9','#df8b78','#7bc4c4','#d4b483'];
+
+function readBase(m){
+  if(m==='revenda') return {
+    purchase:num('rCompra'),
+    marketValue:num('rMercado'),
+    includeRenovation,
+    renovationCost:includeRenovation?num('rReformaCusto'):0,
+    renovationValueAdd:includeRenovation?num('rReformaValor'):0,
+    acq:num('rAquisicao'),
+    growth:Number($('rValorizacao').value)||0,
+    years:Math.max(0.5,Math.min(30,num('rPrazo')||1)),
+    sell:num('rVenda'),
+    other:num('rOutras'),
+    iptuMonthly:num('rIptu'),
+    condoMonthly:num('rCondominio')
+  };
+  if(m==='construcao') return {
+    land:num('cTerreno'), area:num('cArea'), cost:num('cCusto'),
+    units:Math.max(1,Math.floor(num('cUnidades')||1)), unitSale:num('cVendaUn'),
+    indirect:num('cIndiretos'), contingency:num('cContingencia'), tax:num('cImpostos'),
+    months:Math.max(1,Math.min(120,num('cPrazo')||1)), iptuMonthly:num('cIptu'), condoMonthly:num('cCondominio')
+  };
+  return {
+    property:num('tImovel'), daily:num('tDiaria'), occupancy:Math.min(100,num('tOcupacao')),
+    expenses:Math.min(100,num('tDespesas')), growth:Number($('tValorizacao').value)||0,
+    years:Math.max(1,Math.min(30,Math.floor(num('tPrazo')||1))), initial:num('tInicial'),
+    iptuMonthly:num('tIptu'), condoMonthly:num('tCondominio')
+  };
+}
+
+function calculate(m,scenario){
+  const b=readBase(m), factor=scenarioFactors[scenario];
+  if(m==='revenda'){
+    const years=b.years;
+    const acquisitionCosts=b.purchase*b.acq/100;
+    const holdingMonths=years*12;
+    const iptuTotal=b.iptuMonthly*holdingMonths;
+    const condoTotal=b.condoMonthly*holdingMonths;
+    const holdingCosts=iptuTotal+condoTotal;
+    const invested=b.purchase+acquisitionCosts+b.renovationCost+b.other+holdingCosts;
+
+    const initialAssetValue=b.marketValue+b.renovationValueAdd;
+    const growth=(b.growth+factor.growth)/100;
+    const sale=initialAssetValue*Math.pow(Math.max(.01,1+growth),years);
+    const saleExpense=sale*b.sell/100;
+    const netSale=sale-saleExpense;
+    const profit=netSale-invested;
+    const roi=invested>0?profit/invested*100:0;
+
+    const discountAmount=b.marketValue-b.purchase;
+    const discountPct=b.marketValue>0?(discountAmount/b.marketValue)*100:0;
+
+    const initialCashOut=b.purchase+acquisitionCosts+b.renovationCost+b.other;
+    const rows=[{
+      period:b.includeRenovation?'Aquisição + Reforma':'Aquisição',
+      revenue:0,
+      cost:initialCashOut,
+      profit:-initialCashOut,
+      appreciation:initialAssetValue,
+      economicProfit:initialAssetValue-initialCashOut,
+      asset:initialAssetValue
+    }];
+
+    const steps=Math.ceil(years);
+    for(let i=1;i<=steps;i++){
+      const prevT=i-1, currT=Math.min(i,years), fraction=currT-prevT;
+      const previousAsset=initialAssetValue*Math.pow(Math.max(.01,1+growth),prevT);
+      const currentAsset=initialAssetValue*Math.pow(Math.max(.01,1+growth),currT);
+      const periodHolding=(b.iptuMonthly+b.condoMonthly)*12*fraction;
+      const isSale=currT===years;
+      const label=fraction===1?('Ano '+i):('Ano '+prevT+' ('+Math.round(fraction*12)+'m)');
+      rows.push({
+        period:label,
+        revenue:isSale?sale:0,
+        cost:periodHolding+(isSale?saleExpense:0),
+        profit:(isSale?netSale:0)-periodHolding,
+        appreciation:isSale?-previousAsset:currentAsset-previousAsset,
+        economicProfit:(isSale?netSale-previousAsset:currentAsset-previousAsset)-periodHolding,
+        asset:isSale?0:currentAsset
+      });
+    }
+
+    const discountPhrase=discountAmount>0
+      ?`com deságio de ${brl(discountAmount)} (${pct(discountPct)} abaixo do valor real de ${brl(b.marketValue)})`
+      :discountAmount<0
+        ?`acima do valor real de mercado (${brl(b.marketValue)})`
+        :`alinhada ao valor real de mercado (${brl(b.marketValue)})`;
+
+    const renovationPhrase=b.includeRenovation
+      ?` Inclui reforma de ${brl(b.renovationCost)}${b.renovationValueAdd>0?`, agregando ${brl(b.renovationValueAdd)} ao valor do imóvel (base de valorização de ${brl(initialAssetValue)})`:' (sem valor agregado adicional sobre o valor real informado)'}.`
+      :'';
+
+    return {
+      invested, profit, roi, final:netSale, asset:sale, years, annual:profit/years, rows,
+      costs:[
+        ['Aquisição do imóvel', b.purchase],
+        ['Reforma', b.renovationCost],
+        ['Custos de aquisição', acquisitionCosts],
+        ['Outras despesas', b.other],
+        ['IPTU (período de posse)', iptuTotal],
+        ['Condomínio (período de posse)', condoTotal],
+        ['Despesas na venda', saleExpense]
+      ],
+      revendaDetails:{purchase:b.purchase, marketValue:b.marketValue, discountAmount, discountPct, renovationCost:b.renovationCost, renovationValueAdd:b.renovationValueAdd},
+      description:`Aquisição de ${brl(b.purchase)} ${discountPhrase}.${renovationPhrase} Valorização projetada de ${pct(growth*100)} ao ano por ${years.toLocaleString('pt-BR')} ano(s), considerando IPTU de ${brl(iptuTotal)}, condomínio de ${brl(condoTotal)} e custos de venda.`
+    };
+  }
+
+  if(m==='construcao'){
+    const direct=b.area*b.cost, base=b.land+direct;
+    const indirect=base*b.indirect/100, contingency=base*b.contingency/100;
+    const iptuTotal=b.iptuMonthly*b.months, condoTotal=b.condoMonthly*b.months, fixedCosts=iptuTotal+condoTotal;
+    const projectCost=base+indirect+contingency+fixedCosts;
+    const revenue=b.units*b.unitSale*Math.max(.01,1+factor.growth/100);
+    const salesCost=revenue*b.tax/100;
+    const invested=projectCost+salesCost;
+    const profit=revenue-invested;
+    const roi=invested>0?profit/invested*100:0;
+    const years=b.months/12;
+    const rows=[
+      {period:'Início',revenue:0,cost:b.land+indirect*.25+fixedCosts*.25,profit:-(b.land+indirect*.25+fixedCosts*.25),appreciation:0,economicProfit:-(b.land+indirect*.25+fixedCosts*.25),asset:0},
+      {period:'25% do prazo',revenue:0,cost:direct*.25+indirect*.25+contingency*.25+fixedCosts*.25,profit:-(direct*.25+indirect*.25+contingency*.25+fixedCosts*.25),appreciation:0,economicProfit:-(direct*.25+indirect*.25+contingency*.25+fixedCosts*.25),asset:0},
+      {period:'50% do prazo',revenue:0,cost:direct*.35+indirect*.25+contingency*.35+fixedCosts*.25,profit:-(direct*.35+indirect*.25+contingency*.35+fixedCosts*.25),appreciation:0,economicProfit:-(direct*.35+indirect*.25+contingency*.35+fixedCosts*.25),asset:0},
+      {period:'75% do prazo',revenue:0,cost:direct*.4+indirect*.25+contingency*.4+fixedCosts*.25,profit:-(direct*.4+indirect*.25+contingency*.4+fixedCosts*.25),appreciation:0,economicProfit:-(direct*.4+indirect*.25+contingency*.4+fixedCosts*.25),asset:0},
+      {period:'Entrega / vendas',revenue:revenue,cost:salesCost,profit:revenue-salesCost,appreciation:0,economicProfit:revenue-salesCost,asset:0}
+    ];
+    return {
+      invested, profit, roi, final:revenue-salesCost, asset:revenue, years, annual:years>0?profit/years:profit, rows,
+      costs:[['Terreno',b.land],['Obra direta',direct],['Projetos e indiretos',indirect],['Contingência',contingency],['IPTU (prazo da obra)',iptuTotal],['Condomínio (prazo da obra)',condoTotal],['Impostos e vendas',salesCost]],
+      description:`Empreendimento com ${b.units} unidade(s), ${b.area} m² construídos, custo direto estimado de ${brl(direct)} e receita bruta potencial de ${brl(revenue)}. O capital aplicado inclui terreno, obra, indiretos, contingência, IPTU de ${brl(iptuTotal)}, condomínio de ${brl(condoTotal)} e impostos/despesas de venda. Prazo informado: ${b.months} meses.`
+    };
+  }
+
+  const occupancy=Math.min(100,b.occupancy*factor.occupancy);
+  const grossAnnual=b.daily*365*occupancy/100;
+  const operatingExpenses=grossAnnual*b.expenses/100;
+  const iptuAnnual=b.iptuMonthly*12, condoAnnual=b.condoMonthly*12;
+  const totalAnnualExpenses=operatingExpenses+iptuAnnual+condoAnnual;
+  const netAnnual=grossAnnual-totalAnnualExpenses;
+  const invested=b.property+b.initial;
+  const growth=(b.growth+factor.growth)/100;
+  const asset=b.property*Math.pow(Math.max(.01,1+growth),b.years);
+  const cumulative=netAnnual*b.years;
+  const profit=cumulative+(asset-b.property)-b.initial;
+  const roi=invested>0?profit/invested*100:0;
+  const rows=[{period:'Aquisição',revenue:0,cost:invested,profit:-invested,appreciation:b.property,economicProfit:-b.initial,asset:b.property}];
+  let previousAsset=b.property;
+  for(let i=1;i<=b.years;i++){
+    const currentAsset=b.property*Math.pow(Math.max(.01,1+growth),i);
+    const appreciation=currentAsset-previousAsset;
+    rows.push({period:'Ano '+i,revenue:grossAnnual,cost:totalAnnualExpenses,profit:netAnnual,appreciation,economicProfit:netAnnual+appreciation,asset:currentAsset});
+    previousAsset=currentAsset;
+  }
+  return {
+    invested, profit, roi, final:asset+cumulative, asset, years:b.years, annual:netAnnual, rows,
+    costs:[['Imóvel / capital',b.property],['Custos iniciais',b.initial],['Demais despesas operacionais (total do período)',operatingExpenses*b.years],['IPTU (total do período)',iptuAnnual*b.years],['Condomínio (total do período)',condoAnnual*b.years]],
+    description:`Diária média de ${brl(b.daily)}, ocupação estimada de ${pct(occupancy)} e demais despesas operacionais de ${pct(b.expenses)}. Receita bruta anual estimada de ${brl(grossAnnual)}. IPTU anual: ${brl(iptuAnnual)}; condomínio anual: ${brl(condoAnnual)}. Receita operacional líquida estimada de ${brl(netAnnual)} por ano.`
+  };
+}
+
+function updateHelperLabels(){
+  const purchase=num('rCompra'), market=num('rMercado');
+  const diff=market-purchase, diffPct=market>0?(diff/market)*100:0;
+  const info=$('rDesagioInfo');
+  if(diff>0){
+    info.className='positive';
+    info.textContent=`Deságio: ${brl(diff)} (${pct(diffPct)} abaixo do mercado)`;
+  }else if(diff<0){
+    info.className='negative';
+    info.textContent=`Ágio: ${brl(Math.abs(diff))} acima do mercado`;
+  }else{
+    info.className='';
+    info.textContent='Compra alinhada ao valor de mercado (0% deságio)';
+  }
+  $('rIgualarMercadoBtn').style.display=purchase===market?'none':'inline-block';
+
+  const netRen=num('rReformaValor')-num('rReformaCusto');
+  const netEl=$('rReformaNet');
+  netEl.className=netRen>=0?'positive':'negative';
+  netEl.textContent=(netRen>=0?'+':'')+brl(netRen);
+
+  const rMonths=Math.max(0.5,num('rPrazo')||1)*12;
+  $('rIptuTotal').textContent='Total no prazo: '+brl(num('rIptu')*rMonths);
+  $('rCondominioTotal').textContent='Total no prazo: '+brl(num('rCondominio')*rMonths);
+  $('cIptuTotal').textContent='Total no prazo: '+brl(num('cIptu')*num('cPrazo'));
+  $('cCondominioTotal').textContent='Total no prazo: '+brl(num('cCondominio')*num('cPrazo'));
+  $('tIptuAnnual').textContent='Total anual: '+brl(num('tIptu')*12);
+  $('tCondominioAnnual').textContent='Total anual: '+brl(num('tCondominio')*12);
+}
+
+function updateKpis(r){
+  const labels=mode==='temporada'
+    ?['Capital total aplicado','Resultado acumulado estimado','ROI total estimado','Patrimônio + receitas']
+    :mode==='construcao'
+      ?['Custo total do empreendimento','Lucro líquido estimado','ROI do empreendimento','Receita líquida de vendas']
+      :['Capital total aplicado','Lucro líquido estimado','ROI estimado','Valor líquido de venda'];
+  const values=[brl(r.invested),brl(r.profit),pct(r.roi),brl(r.final)];
+  labels.forEach((v,i)=>$('kpi'+(i+1)+'Label').textContent=v);
+  values.forEach((v,i)=>$('kpi'+(i+1)).textContent=v);
+  $('kpi2').className='kpi-value '+(r.profit>=0?'positive':'negative');
+  $('kpi3').className='kpi-value '+(r.roi>=0?'gold':'negative');
+  $('kpi2Foot').textContent=mode==='temporada'
+    ?'Receita operacional + valorização − custos iniciais'
+    :(r.profit>=0?'Saldo positivo após custos considerados':'Saldo negativo — revise premissas e custos');
+  $('kpi4Foot').textContent=mode==='temporada'?'Valor patrimonial estimado + receitas líquidas':'Após despesas de venda informadas';
+}
+
+function makeProjection(r){
+  const labels=r.rows.map(x=>x.period), cash=r.rows.map(x=>x.profit), cashCumulative=[], economicCumulative=[];
+  cash.reduce((a,v,i)=>(cashCumulative[i]=a+v,a+v),0);
+  r.rows.reduce((a,x,i)=>{economicCumulative[i]=a+(Number.isFinite(x.economicProfit)?x.economicProfit:x.profit);return economicCumulative[i];},0);
+  if(projectionChart)projectionChart.destroy();
+  projectionChart=new Chart($('projectionChart'),{
+    type:'line',
+    data:{labels,datasets:[
+      {label:'Resultado de caixa do período',data:cash,borderColor:'#80aee8',backgroundColor:'rgba(128,174,232,.10)',fill:true,tension:.28,borderWidth:2,pointRadius:3},
+      {label:'Fluxo de caixa acumulado',data:cashCumulative,borderColor:'#58bd8b',backgroundColor:'transparent',borderDash:[3,3],tension:.25,borderWidth:2,pointRadius:2},
+      {label:'Resultado econômico acumulado',data:economicCumulative,borderColor:'#c9a86a',backgroundColor:'transparent',borderDash:[6,4],tension:.25,borderWidth:2,pointRadius:2}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:'#b8c0c5',boxWidth:10,font:{size:10}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+brl(c.parsed.y)}}},scales:{x:{ticks:{color:'#929ba1',font:{size:10}},grid:{color:'rgba(255,255,255,.04)'}},y:{ticks:{color:'#929ba1',font:{size:10},callback:v=>brl(v)},grid:{color:'rgba(255,255,255,.06)'}}}}
+  });
+}
+
+function makeCosts(r){
+  if(costChart)costChart.destroy();
+  const entries=r.costs.filter(x=>x[1]>0);
+  costChart=new Chart($('costChart'),{
+    type:'doughnut',
+    data:{labels:entries.map(x=>x[0]),datasets:[{data:entries.map(x=>x[1]),backgroundColor:entries.map((_,i)=>doughnutColors[i%doughnutColors.length]),borderColor:'#181b1e',borderWidth:3,hoverOffset:5}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'66%',plugins:{legend:{position:'bottom',labels:{color:'#b8c0c5',padding:12,boxWidth:9,font:{size:10}}},tooltip:{callbacks:{label:c=>c.label+': '+brl(c.parsed)}}}}
+  });
+}
+
+function renderScenarios(){
+  const selected=$('cenario').value;
+  const results=['conservador','moderado','otimista'].map(s=>({s,...calculate(mode,s)}));
+  $('scenarioList').innerHTML=results.map(x=>`
+    <button type="button" class="scenario ${x.s===selected?'selected':''}" onclick="selectScenario('${x.s}')">
+      <span class="dot" style="background:${colors[x.s]}"></span>
+      <div><div class="scenario-name">${scenarioNames[x.s]}${x.s===selected?' <span style="color:var(--gold2);font-weight:500">· Ativo</span>':''}</div><div class="scenario-desc">ROI estimado: ${pct(x.roi)}</div></div>
+      <div><div class="scenario-value ${x.profit>=0?'positive':'negative'}">${brl(x.profit)}</div><div class="scenario-roi">${x.profit>=0?'Lucro líquido':'Prejuízo líquido'}</div></div>
+    </button>
+  `).join('');
+
+  const r=results.find(x=>x.s===selected);
+  let extraRows='';
+  if(mode==='revenda'&&r.revendaDetails){
+    const d=r.revendaDetails;
+    extraRows=`
+      <tr><td>Valor pago / valor real de mercado</td><td>${brl(d.purchase)} / ${brl(d.marketValue)}</td></tr>
+      <tr><td>${d.discountAmount>=0?'Deságio na aquisição':'Ágio sobre o mercado'}</td><td class="${d.discountAmount>=0?'positive':'negative'}">${brl(Math.abs(d.discountAmount))} (${pct(Math.abs(d.discountPct))})</td></tr>
+      ${includeRenovation?`<tr><td>Reforma (custo / valor agregado)</td><td>${brl(d.renovationCost)} / ${brl(d.renovationValueAdd)}</td></tr>`:''}
+    `;
+  }
+  const annualLabel=mode==='construcao'?'Prazo da obra':'Resultado médio anual';
+  const annualVal=mode==='construcao'?`${readBase(mode).months} meses`:brl(r.annual);
+  $('metricsTable').innerHTML=`${extraRows}<tr><td>Capital / custo aplicado</td><td>${brl(r.invested)}</td></tr><tr><td>Resultado líquido estimado</td><td class="${r.profit>=0?'positive':'negative'}">${brl(r.profit)}</td></tr><tr><td>Retorno sobre o capital (ROI)</td><td class="gold">${pct(r.roi)}</td></tr><tr><td>${annualLabel}</td><td>${annualVal}</td></tr>`;
+}
+
+window.selectScenario = s => { $('cenario').value=s; render(); };
+
+function renderCash(r){
+  $('cashHead').innerHTML='<tr><th>Período</th><th>Receitas</th><th>Custos / despesas</th><th>Resultado de caixa</th><th>Variação patrimonial</th><th>Resultado econômico</th><th>Patrimônio estimado</th></tr>';
+  $('cashBody').innerHTML=r.rows.map(x=>{
+    const appreciation=Number.isFinite(x.appreciation)?x.appreciation:0;
+    const economic=Number.isFinite(x.economicProfit)?x.economicProfit:x.profit;
+    return `<tr><td>${x.period}</td><td>${brl(x.revenue)}</td><td>${brl(x.cost)}</td><td class="${x.profit>=0?'positive':'negative'}">${brl(x.profit)}</td><td class="${appreciation>=0?'positive':'negative'}">${brl(appreciation)}</td><td class="${economic>=0?'positive':'negative'}">${brl(economic)}</td><td>${brl(x.asset)}</td></tr>`;
+  }).join('');
+}
+
+function renderAnalysis(r){
+  const scenario=$('cenario').value;
+  let extra='';
+  if(mode==='revenda')extra=`O valor projetado de venda bruta é ${brl(r.asset)} antes das despesas de venda (${pct(num('rVenda'))}). O resultado líquido considera o capital aplicado, deságio de compra, reforma (quando ativa), valorização composta e despesas cadastradas.`;
+  if(mode==='construcao')extra=`A receita bruta potencial é ${brl(r.asset)}. O custo total estimado inclui terreno, obra direta, indiretos, contingência e impostos/vendas.`;
+  if(mode==='temporada')extra=`A renda operacional líquida anual estimada é ${brl(r.annual)}. O total do período considera essa renda e a variação patrimonial estimada do imóvel, descontando os custos iniciais.`;
+  $('analysisText').innerHTML=`<p style="margin:0 0 8px"><strong style="color:var(--gold2)">Estratégia:</strong> ${modeNames[mode]} · <strong style="color:var(--gold2)">Hipótese:</strong> ${scenarioNames[scenario]}.</p><p style="margin:0 0 8px">${r.description}</p><p style="margin:0 0 8px">${extra}</p><p style="margin:0"><strong style="color:var(--gold2)">Conclusão indicativa:</strong> ${r.profit>=0?'O cenário informado apresenta resultado positivo dentro das premissas cadastradas.':'O cenário informado apresenta resultado negativo; revise custos, preço de compra, reforma, prazo ou valor de venda.'}</p>`;
+}
+
+function render(){
+  updateHelperLabels();
+  const s=$('cenario').value, r=calculate(mode,s);
+  currentResult=r;
+  let meta=`Modalidade: <strong>${modeNames[mode]}</strong> · Cenário: <strong>${scenarioNames[s]}</strong>`;
+  if(mode==='revenda'&&r.revendaDetails&&r.revendaDetails.discountAmount>0){
+    meta+=` · <span class="positive">Deságio ${pct(r.revendaDetails.discountPct)}</span>`;
+  }
+  if(mode==='revenda'&&includeRenovation){
+    meta+=` · <strong>Com reforma</strong>`;
+  }
+  $('toolbarMeta').innerHTML=meta;
+  updateKpis(r);makeProjection(r);makeCosts(r);renderScenarios();renderCash(r);renderAnalysis(r);
+  $('chartSubtitle').textContent=mode==='construcao'?'Etapas simplificadas do empreendimento e evento de venda':mode==='temporada'?'Resultado operacional anual e variação patrimonial estimada':'Resultado no período e resultado acumulado estimado';
+}
+
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  document.querySelectorAll('.mode-form').forEach(f=>f.classList.add('hidden'));
+  $('form-'+m).classList.remove('hidden');
+  render();
+}
+
+function syncRenovationUI(){
+  const btn=$('rReformaToggle');
+  btn.textContent=includeRenovation?'Ativa':'Inativa';
+  btn.classList.toggle('active',includeRenovation);
+  btn.setAttribute('aria-pressed',String(includeRenovation));
+  $('rReformaBox').classList.toggle('hidden',!includeRenovation);
+}
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('rReformaToggle').addEventListener('click',()=>{includeRenovation=!includeRenovation;syncRenovationUI();render();});
+$('rIgualarMercadoBtn').addEventListener('click',()=>{$('rMercado').value=$('rCompra').value;render();});
+document.querySelectorAll('input,select').forEach(el=>{
+  if(!['leadNome','leadEmail','leadCidade','leadInteresse'].includes(el.id)){
+    el.addEventListener('input',render);
+  }
+});
+$('cenario').addEventListener('change',render);
+$('resetBtn').addEventListener('click',()=>{
+  Object.entries(defaults).forEach(([id,value])=>$(id).value=value);
+  includeRenovation=true;
+  syncRenovationUI();
+  $('cenario').value='moderado';
+  render();
+});
+
+$('leadForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('leadNome').value.trim(), email=$('leadEmail').value.trim(), city=$('leadCidade').value.trim(), interest=$('leadInteresse').value, msg=$('leadMensagem').value.trim();
+  const r=currentResult;
+  const body=`Olá! Meu nome é ${name}.\nE-mail: ${email}\nCidade/região: ${city||'Não informada'}\nInteresse: ${interest}\nModalidade simulada: ${modeNames[mode]}\nCenário: ${scenarioNames[$('cenario').value]}\nCapital/custo aplicado: ${brl(r.invested)}\nResultado estimado: ${brl(r.profit)}\nROI estimado: ${pct(r.roi)}\nMensagem: ${msg||'Gostaria de conversar sobre meu projeto.'}`;
+  $('waPreviewText').textContent=body;
+  $('waDirectLink').href='https://wa.me/5512997036301?text='+encodeURIComponent(body);
+  $('waPreviewBox').classList.remove('hidden');
+});
+
+$('waCopyBtn').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText($('waPreviewText').textContent);
+    $('waCopyBtn').textContent='Copiado';
+    setTimeout(()=>{$('waCopyBtn').textContent='Copiar mensagem';},2200);
+  }catch(_){}
+});
+
+$('year').textContent=new Date().getFullYear();
+syncRenovationUI();
+render();
+</script>
+</body>
+</html>
